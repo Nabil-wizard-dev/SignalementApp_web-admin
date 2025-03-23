@@ -1,7 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: 'auth', loadChildren: () => import('./module-auth/module-auth.module').then(m => m.ModuleAuthModule) },
+  { path: 'admin', loadChildren: () => import('./module-admin/module-admin.module').then(m => m.ModuleAdminModule) },
+  { path: '**', redirectTo: 'auth/login', pathMatch: 'full' },
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
