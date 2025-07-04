@@ -1,7 +1,12 @@
 import { CanActivate, CanActivateFn, Router } from '@angular/router';
 import { AuthentificationService } from '../services/authentification/authentification.service';
+import { Injectable } from '@angular/core';
 
-export class authentificationGuard implements CanActivate {
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthentificationGuard implements CanActivate {
 
   constructor(private authService: AuthentificationService, private router: Router) { }
 
@@ -9,8 +14,10 @@ export class authentificationGuard implements CanActivate {
     if (this.authService.isLoggedIn()) {
       return true;
     } else {
-      this.router.navigate(['/login']); // Redirige vers la page de connexion
+      this.router.navigate(['/auth/login']); // Redirige vers la page de connexion
       return false;
     }
   }
 };
+
+

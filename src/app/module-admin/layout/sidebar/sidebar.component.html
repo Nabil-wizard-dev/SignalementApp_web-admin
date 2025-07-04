@@ -2,7 +2,7 @@
   <div class="sidebar-wrapper active">
     <div class="sidebar-header">
       <div class="d-flex justify-content-between">
-        <div class="logo">
+        <div class="logo" >
           <a routerLink="./dashboard"><img src="assets/images/logo/logo.png" alt="Logo" srcset="" /></a>
         </div>
         <div class="toggler">
@@ -17,65 +17,151 @@
         <li class="sidebar-item">
           <a routerLink="./dashboard" class="sidebar-link">
             <i class="bi bi-grid-fill"></i>
-            <span>Dashboard</span>
+            <span>Tableau de bord</span>
           </a>
         </li>
 
+
+        <!-- signalement -->
         <li class="sidebar-item has-sub">
           <a role="button" class="sidebar-link">
-            <i class="bi bi-stack"></i>
-            <span>Components</span>
+            <i class="bi bi-bug-fill"></i>
+            <span>Signalements</span>
           </a>
           <ul class="submenu">
             <li class="submenu-item">
-              <a>Alert</a>
+              <a>Traitement</a>
             </li>
             <li class="submenu-item">
-              <a>Badge</a>
+              <a>Dictionnaire</a>
             </li>
             <li class="submenu-item">
-              <a>Breadcrumb</a>
+              <a>Filtrage</a>
+            </li>
+          </ul>
+        </li>
+        
+        <!-- communication -->
+        <li class="sidebar-item has-sub">
+          <a role="button" class="sidebar-link">
+            <i class="bi bi-newspaper"></i>
+            <span>Communication</span>
+          </a>
+          <ul class="submenu">
+            <li class="submenu-item">
+              <a>Dictionnaire</a>
             </li>
             <li class="submenu-item">
-              <a>Button</a>
+              <a>Ajouter annonce</a>
             </li>
             <li class="submenu-item">
-              <a>Card</a>
-            </li>
-            <li class="submenu-item">
-              <a>Carousel</a>
-            </li>
-            <li class="submenu-item">
-              <a>Dropdown</a>
-            </li>
-            <li class="submenu-item">
-              <a>List Group</a>
-            </li>
-            <li> class="submenu-item">
-              <a>Modal</a>
-            </li>
-            <li class="submenu-item">
-              <a>Navs</a>
-            </li>
-            <li class="submenu-item">
-              <a>Pagination</a>
-            </li>
-            <li class="submenu-item">
-              <a>Progress</a>
-            </li>
-            <li class="submenu-item">
-              <a>Spinner</a>
-            </li>
-            <li class="submenu-item">
-              <a>Tooltip</a>
+              <a>chat</a>
             </li>
           </ul>
         </li>
 
-        <li class="sidebar-item">
+        <!-- personnel d'intervention -->
+        <li class="sidebar-item has-sub">
+          <a role="button" class="sidebar-link">
+            <i class="bi bi-person-fill"></i>
+            <span>Personnel</span>
+          </a>
+          <ul class="submenu">
+            <li class="submenu-item">
+              <a>Agenda</a>
+            </li>
+            <li class="submenu-item">
+              <a>Traitement</a>
+            </li>
+            <li class="submenu-item">
+              <a>Suivi/visionnage</a>
+            </li>
+          </ul>
+        </li>
+        
+       
+        <!-- services  -->
+        <li class="sidebar-item has-sub">
+          <a role="button" class="sidebar-link">
+            <i class="bi bi-stack"></i>
+            <span>Services</span>
+          </a>
+          <ul class="submenu">
+            <li class="submenu-item">
+              <a>Dictionnaire</a>
+            </li>
+            <li class="submenu-item">
+              <a>Traitement</a>
+            </li>
+            <li class="submenu-item">
+              <a>Suivi/visionnage</a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- parametres  -->
+        <li class="sidebar-item has-sub">
+          <a role="button" class="sidebar-link">
+            <i class="bi bi-sliders"></i>
+            <span>Parametres</span>
+          </a>
+          <ul class="submenu">
+            <li class="submenu-item">
+              <a>Mon Profile</a>
+            </li>
+            <li class="submenu-item">
+              <a>Modifier Profile</a>
+            </li>
+          </ul>
+        </li>
+
+       <hr>
+
+      <!-- add autorite -->
+      <li class="sidebar-item">
+        <a routerLink="./addAutority" class="sidebar-link">
+          <i class="bi bi-person-plus"></i>
+          <span>ajouter autoriter</span>
+        </a>
+      </li>
+
+      <!-- add ouvirer -->
+      <li class="sidebar-item">
+        <a routerLink="./addOuvrier" class="sidebar-link">
+          <i class="bi bi-person-plus"></i>
+          <span>ajouter ouvrier</span>
+        </a>
+      </li>
+      
+      <!-- add signalement -->
+      <li class="sidebar-item">
+        <a routerLink="./addSignalement" class="sidebar-link">
+          <i class="bi bi-file-earmark-plus"></i>
+          <span>ajouter signalement</span>
+        </a>
+      </li>
+      <!-- Bibliotheque signalement -->
+      <li class="sidebar-item">
+        <a routerLink="./signalement" class="sidebar-link">
+          <i class="bi bi-file-earmark-plus"></i>
+          <span>voir signalements</span>
+        </a>
+      </li>
+      
+
+      <!-- uploads -->
+      <li class="sidebar-item">
+        <a routerLink="./upload" class="sidebar-link">
+          <i class="bi bi-file-earmark-plus"></i>
+          <span>upload</span>
+        </a>
+      </li>
+     
+
+        <li class="sidebar-item" role="button">
           <a class="sidebar-link" (click)="logout()">
-            <i class="bi bi-cash"></i>
-            <span>Deconnexion</span>
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Deconnexion </span>
           </a>
         </li>
       </ul>

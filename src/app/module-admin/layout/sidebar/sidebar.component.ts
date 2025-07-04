@@ -11,6 +11,7 @@ import { AuthentificationService } from '../../../module-auth/services/authentif
 export class SidebarComponent {
   constructor(private authService: AuthentificationService, private router: Router) { }
 
+
   logout() {
     this.authService.logout();
     this.router.navigate(['/login']);

@@ -51,12 +51,12 @@ ngOnInit(): void {
               this.successMessage = 'connexion valide';
               this.errorMessage = null;
               this.loginForm.reset();
-              console.log(response.data);
-              
-              
+              // console.log("usertoken -> ",response.data.token);
               
               setTimeout(() => {
                 this.successMessage = null,
+                localStorage.removeItem("authToken") //supprimer les traces de la procedante connexion
+                this.authService.saveToken(response.token)
                 this.router.navigate(['/admin/dashboard']);
               }, 1000);
             },

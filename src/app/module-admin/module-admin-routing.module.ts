@@ -2,16 +2,31 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { DashboardComponent } from './widgets/dashboard/dashboard.component';
 import { LayoutComponent } from './layout/layout.component';
-import { BodyComponent } from './layout/main/body/body.component';
-import { authentificationGuard } from '../module-auth/guards/authentification.guard';
+
+import { AuthentificationGuard } from '../module-auth/guards/authentification.guard';
+import { LesSignalementComponent } from './widgets/signalement/les-signalement/les-signalement.component';
+import { AddAutorityComponent } from './widgets/personnel/autorite/add-autority/add-autority.component';
+import { AddOuvrierComponent } from './widgets/personnel/ouvrier/add-ouvrier/add-ouvrier.component';
+import { AddSignalementComponent } from './widgets/signalement/add-signalement/add-signalement.component';
+import { DetailleSignalementComponent } from './widgets/signalement/detaille-signalement/detaille-signalement.component';
+import { UploadTesterComponent } from './widgets/test/upload-tester/upload-tester.component';
+import { AssignerOuvrierComponent } from './widgets/signalement/assigner-ouvrier/assigner-ouvrier.component';
 
 const routes: Routes = [
-  // { path: 'dashboard', component: DashboardComponent },
   {
     path: '',
-    component: LayoutComponent, // Assure-toi que c'est bien le bon layout
+    component: LayoutComponent, 
     children: [
-      { path: 'dashboard', component: DashboardComponent, canActivate: [authentificationGuard] },
+      { path: 'dashboard', component: DashboardComponent, canActivate: [AuthentificationGuard] },
+      { path: 'upload', component: UploadTesterComponent, canActivate: [AuthentificationGuard] },
+      //personnel
+      { path: 'addAutority', component: AddAutorityComponent, canActivate: [AuthentificationGuard] },
+      { path: 'addOuvrier', component: AddOuvrierComponent, canActivate: [AuthentificationGuard] },
+      { path: 's-addOuvrier', component: AssignerOuvrierComponent, canActivate: [AuthentificationGuard] },
+      // signalement
+      { path: 'signalement', component: LesSignalementComponent, canActivate: [AuthentificationGuard] },
+      { path: 'addSignalement', component: AddSignalementComponent, canActivate: [AuthentificationGuard] },
+      { path: 's-details/:id', component: DetailleSignalementComponent, canActivate: [AuthentificationGuard] },
     ]
   }
 ];

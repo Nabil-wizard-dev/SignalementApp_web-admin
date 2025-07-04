@@ -3,6 +3,7 @@ import { Utilisateur } from '../../models/utilisateur';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthentificationService } from '../../services/authentification/authentification.service';
 import { passwordMatch } from '../../validators/password-matcher.validator';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -11,8 +12,7 @@ import { passwordMatch } from '../../validators/password-matcher.validator';
   styleUrl: './register.component.css'
 })
 export class RegisterComponent implements OnInit {
-
-
+  
   //vars
   protected utilisateur: Utilisateur[] = [];
   utilisateurForm: FormGroup;
@@ -23,7 +23,7 @@ export class RegisterComponent implements OnInit {
   /**
    *
    */
-  constructor(private authService: AuthentificationService, private fb: FormBuilder) {
+  constructor(private authService: AuthentificationService, private fb: FormBuilder, private router: Router) {
     this.utilisateurForm = this.fb.group({
       nom: ['', [Validators.required, Validators.minLength(3)]],
       prenom: ['', [Validators.required, Validators.minLength(3)]],
@@ -60,7 +60,11 @@ export class RegisterComponent implements OnInit {
           this.successMessage = 'inscrit avec succes';
           this.errorMessage = null;
           this.utilisateurForm.reset();
-          setTimeout(() => this.successMessage = null, 3000);
+          setTimeout(() => {
+            this.successMessage = null,
+            this.router.navigate(['/auth/login']);
+          }, 3000);
+        
         },
         error: (err) => {
           this.errorMessage = err.message;
@@ -75,5 +79,3 @@ export class RegisterComponent implements OnInit {
     }
   }
 }
-
-

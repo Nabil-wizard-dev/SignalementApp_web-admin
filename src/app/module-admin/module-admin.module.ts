@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 import { ModuleAdminRoutingModule } from './module-admin-routing.module';
 
@@ -10,8 +11,15 @@ import { BodyComponent } from './layout/main/body/body.component';
 import { FooterComponent } from './layout/main/footer/footer.component';
 import { HeaderComponent } from './layout/main/header/header.component';
 import { DashboardComponent } from './widgets/dashboard/dashboard.component';
-
-
+import { LesSignalementComponent } from './widgets/signalement/les-signalement/les-signalement.component';
+import { DetailleSignalementComponent } from './widgets/signalement/detaille-signalement/detaille-signalement.component';
+import { AddAutorityComponent } from './widgets/personnel/autorite/add-autority/add-autority.component';
+import { AddOuvrierComponent } from './widgets/personnel/ouvrier/add-ouvrier/add-ouvrier.component';
+import { AddSignalementComponent } from './widgets/signalement/add-signalement/add-signalement.component';
+import { UploadTesterComponent } from './widgets/test/upload-tester/upload-tester.component';
+import { HttpClientModule } from '@angular/common/http';
+import { AssignerOuvrierComponent } from './widgets/signalement/assigner-ouvrier/assigner-ouvrier.component';
+import { SafeUrlPipe } from './pipes/safe-url.pipe';
 
 @NgModule({
   declarations: [
@@ -22,10 +30,23 @@ import { DashboardComponent } from './widgets/dashboard/dashboard.component';
     BodyComponent,
     FooterComponent,
     DashboardComponent,
+    LesSignalementComponent,
+    DetailleSignalementComponent,
+    AddAutorityComponent,
+    AddOuvrierComponent,
+    AddSignalementComponent,
+    UploadTesterComponent,
+    AssignerOuvrierComponent
   ],
   imports: [
     CommonModule,
-    ModuleAdminRoutingModule
+    FormsModule,
+    ModuleAdminRoutingModule,
+    HttpClientModule,
+    SafeUrlPipe
+  ],
+  exports: [
+    AssignerOuvrierComponent
   ]
 })
 export class ModuleAdminModule { }

@@ -9,7 +9,7 @@ import { Utilisateur } from '../../models/utilisateur';
 })
 export class AuthentificationService {
 
-  private apiUrl = `${environment.apiUrl}/auth`;
+  private apiUrl = `${environment.apiUrl}/api/auth`;
   
   constructor(private http: HttpClient) { }
 
@@ -37,6 +37,7 @@ export class AuthentificationService {
   // Vérifier si l'utilisateur est connecté
   isLoggedIn(): boolean {
     return !!this.getToken();
+    // return !!localStorage.getItem('token');
   }
 
   // Déconnexion (supprimer le token)

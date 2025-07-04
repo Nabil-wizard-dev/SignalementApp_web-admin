@@ -24,7 +24,7 @@ import { AuthInterceptorService } from './module-auth/services/authInterceptor/a
     FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
-    
+  
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true }],

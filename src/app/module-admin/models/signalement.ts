@@ -1,0 +1,17 @@
+export interface Signalement {
+  trackingId: number,
+  titre: string,
+  code: string,
+  description: string,
+  typeService: string,
+  typeSignalement: string,
+  serviceId: number,
+  fichiers: string[],
+  commentaireService: string,
+  priorite: number,
+  latitude: string,
+  longitude: string,
+  ouvrierUuid: string,
+  traiteurUuid: string,
+  statut: string
+}
