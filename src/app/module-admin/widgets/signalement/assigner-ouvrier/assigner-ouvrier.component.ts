@@ -24,28 +24,7 @@ interface Ouvrier {
   styleUrl: './assigner-ouvrier.component.css'
 })
 export class AssignerOuvrierComponent implements OnInit {
-  ouvriers: Ouvrier[] = [
-    {
-      id: 1,
-      nom: 'Dupont',
-      prenom: 'Jean',
-      specialite: 'Plomberie',
-      disponibilite: 'Disponible',
-      uploadStatus: {
-        isUploading: false
-      }
-    },
-    {
-      id: 2,
-      nom: 'Martin',
-      prenom: 'Pierre',
-      specialite: 'Électricité',
-      disponibilite: 'Disponible',
-      uploadStatus: {
-        isUploading: false
-      }
-    }
-  ];
+  ouvriers: Ouvrier[] = [];
 
   selectedOuvrier: Ouvrier | null = null;
   searchTerm: string = '';
@@ -55,68 +34,118 @@ export class AssignerOuvrierComponent implements OnInit {
     private uploadService: UploadServiceService
   ) {}
 
-  ngOnInit(): void {}
-
-  onFileSelected(event: any, ouvrier: Ouvrier) {
-    const file = event.target.files[0];
-    if (file) {
-      // Vérification du type de fichier
-      if (!file.type.startsWith('image/')) {
-        ouvrier.uploadStatus = {
-          isUploading: false,
-          error: 'Veuillez sélectionner une image valide'
-        };
-        return;
-      }
-
-      // Vérification de la taille (max 5MB)
-      if (file.size > 5 * 1024 * 1024) {
-        ouvrier.uploadStatus = {
-          isUploading: false,
-          error: 'L\'image ne doit pas dépasser 5MB'
-        };
-        return;
-      }
-
-      this.uploadPhoto(file, ouvrier);
-    }
-  }
-
-  uploadPhoto(file: File, ouvrier: Ouvrier) {
-    ouvrier.uploadStatus = {
-      isUploading: true
-    };
-
-    this.uploadService.uploadImage(file).subscribe({
-      next: (response) => {
-        ouvrier.photo = response.imagePath;
-        ouvrier.uploadStatus = {
-          isUploading: false,
-          success: true
-        };
-        // Réinitialiser le message de succès après 3 secondes
-        setTimeout(() => {
-          if (ouvrier.uploadStatus?.success) {
-            ouvrier.uploadStatus = {
-              isUploading: false
-            };
-          }
-        }, 3000);
+  ngOnInit(): void {
+    // Données statiques d'ouvriers pour l'affichage
+    this.ouvriers = [
+      {
+        id: 1,
+        nom: 'Dupont',
+        prenom: 'Jean',
+        specialite: 'Plomberie',
+        disponibilite: 'Libre'
       },
-      error: (error) => {
-        console.error('Erreur lors de l\'upload :', error);
-        ouvrier.uploadStatus = {
-          isUploading: false,
-          error: 'Erreur lors de l\'upload. Veuillez réessayer.'
-        };
+      {
+        id: 2,
+        nom: 'Martin',
+        prenom: 'Pierre',
+        specialite: 'Électricité',
+        disponibilite: 'Libre'
+      },
+      {
+        id: 3,
+        nom: 'Bernard',
+        prenom: 'Marie',
+        specialite: 'Menuiserie',
+        disponibilite: 'Libre'
+      },
+      {
+        id: 4,
+        nom: 'Petit',
+        prenom: 'Sophie',
+        specialite: 'Peinture',
+        disponibilite: 'Libre'
+      },
+      {
+        id: 5,
+        nom: 'Robert',
+        prenom: 'Lucas',
+        specialite: 'Maçonnerie',
+        disponibilite: 'Libre'
       }
-    });
+    ];
   }
+
+  // onFileSelected(event: any, ouvrier: Ouvrier) { 
+  //   const file = event.target.files[0];
+  //   if (file) {
+  //     // Vérification du type de fichier
+  //     if (!file.type.startsWith('image/')) {
+  //       ouvrier.uploadStatus = {
+  //         isUploading: false,
+  //         error: 'Veuillez sélectionner une image valide'
+  //       };
+  //       return;
+  //     }
+
+  //     // Vérification de la taille (max 5MB)
+  //     if (file.size > 5 * 1024 * 1024) {
+  //       ouvrier.uploadStatus = {
+  //         isUploading: false,
+  //         error: 'L\'image ne doit pas dépasser 5MB'
+  //       };
+  //       return;
+  //     }
+
+  //     this.uploadPhoto(file, ouvrier);
+  //   }
+  // }
+
+  // uploadPhoto(file: File, ouvrier: Ouvrier) {
+  //   ouvrier.uploadStatus = {
+  //     isUploading: true
+  //   };
+
+  //   this.uploadService.uploadImage(file).subscribe({
+  //     next: (response) => {
+  //       ouvrier.photo = response.imagePath;
+  //       ouvrier.uploadStatus = {
+  //         isUploading: false,
+  //         success: true
+  //       };
+  //       // Réinitialiser le message de succès après 3 secondes
+  //       setTimeout(() => {
+  //         if (ouvrier.uploadStatus?.success) {
+  //           ouvrier.uploadStatus = {
+  //             isUploading: false
+  //           };
+  //         }
+  //       }, 3000);
+  //     },
+  //     error: (error) => {
+  //       console.error('Erreur lors de l\'upload :', error);
+  //       ouvrier.uploadStatus = {
+  //         isUploading: false,
+  //         error: 'Erreur lors de l\'upload. Veuillez réessayer.'
+  //       };
+  //     }
+  //   });
+  // }
 
   onSelectionConfirmed(): void {
     if (this.selectedOuvrier) {
+      console.log('Ouvrier sélectionné:', this.selectedOuvrier);
       this.router.navigate(['/dashboard']);
     }
+  }
+
+  selectOuvrier(ouvrier: Ouvrier): void {
+    this.selectedOuvrier = ouvrier;
+  }
+
+  voirProfil(ouvrier: Ouvrier): void {
+    console.log('Voir le profil de:', ouvrier);
+    // Ici vous pourrez ajouter la navigation vers la page de profil
+    // this.router.navigate(['/ouvrier-profil', ouvrier.id]);
   }
 
   filterOuvriers(): Ouvrier[] {
@@ -137,5 +166,7 @@ export class AssignerOuvrierComponent implements OnInit {
       };
     }
   }
+
+
 }
 

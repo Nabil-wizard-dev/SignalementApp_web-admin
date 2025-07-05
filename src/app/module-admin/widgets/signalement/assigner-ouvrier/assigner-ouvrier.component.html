@@ -5,7 +5,7 @@
     <div class="row mb-4">
         <div class="col-md-12">
             <div class="input-group">
-                <input type="text" class="form-control" placeholder="Rechercher un ouvrier...">
+                <input type="text" class="form-control" placeholder="Rechercher un ouvrier..." [(ngModel)]="searchTerm">
                 <div class="input-group-append">
                     <button class="btn btn-outline-secondary" type="button">
                         <i class="bi bi-search"></i>
@@ -16,28 +16,48 @@
     </div>
 
     <div class="row"> 
-        <!-- Liste des profils -->
-        <div class="col-md-12">
-            <div class="card-deck">
-                <div *ngFor="let ouvrier of ouvriers" class="card mb-4" style="min-width: 250px;">
-                    <div class="card-body" [class.selected]="selectedOuvrier === ouvrier">
-                        <div class="form-check">
-                            <input class="form-check-input" 
-                                   type="radio" 
-                                   name="ouvrierSelection" 
-                                   [id]="'ouvrier' + ouvrier.id"
-                                   [value]="ouvrier"
-                                   [(ngModel)]="selectedOuvrier">
-                            <label class="form-check-label" [for]="'ouvrier' + ouvrier.id">
-                                <h5 class="card-title">{{ouvrier.nom}} {{ouvrier.prenom}}</h5>
-                                <p class="card-text">
-                                    <small>Spécialité: {{ouvrier.specialite}}</small><br>
-                                    <small>Disponibilité: {{ouvrier.disponibilite}}</small>
-                                </p>
-                            </label>
-                        </div>
-                    </div>
-                </div>
+        <!-- Liste des ouvriers -->
+        <div class="card-content">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>NOM</th>
+                            <th>PRÉNOM</th>
+                            <th>SPÉCIALITÉ</th>
+                            <th>DISPONIBILITÉ</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let ouvrier of filterOuvriers()" 
+                            [class.selected-row]="selectedOuvrier?.id === ouvrier.id"
+                            (click)="selectOuvrier(ouvrier)"
+                            style="cursor: pointer;">
+                            <td class="text-bold-500">{{ ouvrier.id }}</td>
+                            <td>{{ ouvrier.nom }}</td>
+                            <td>{{ ouvrier.prenom }}</td>
+                            <td>
+                                <span class="badge bg-info">{{ ouvrier.specialite }}</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">{{ ouvrier.disponibilite }}</span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-secondary" 
+                                        (click)="voirProfil(ouvrier); $event.stopPropagation()">
+                                    <i class="bi bi-person"></i> Profil
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="filterOuvriers().length === 0">
+                            <td colspan="6" class="text-center text-muted py-4">
+                                Aucun ouvrier trouvé
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -48,18 +68,21 @@
             <button class="btn btn-primary" 
                     [disabled]="!selectedOuvrier"
                     (click)="onSelectionConfirmed()">
-                Sélectionner cet ouvrier
+                <i class="bi bi-check-lg"></i> Sélectionner cet ouvrier
             </button>
         </div>
     </div>
 </div>
 
 <style>
-    .card.selected {
-        border: 2px solid #007bff;
+    .selected-row {
+        background-color: #e3f2fd !important;
+        border-left: 4px solid #007bff;
     }
-    .card:hover {
-        cursor: pointer;
-        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+    .table tbody tr.selected-row:hover {
+        background-color: #e3f2fd !important;
     }
 </style>
