@@ -1,21 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { UploadServiceService } from '../../../services/uploads/upload-service.service';
-
-interface Ouvrier {
-  id: number;
-  nom: string;
-  prenom: string;
-  specialite: string;
-  disponibilite: string;
-  photo?: string;
-  uploadStatus?: {
-    isUploading: boolean;
-    error?: string;
-    success?: boolean;
-  };
-}
+import { OuvrierService } from '../../../services/ouvrier/ouvrier.service';
+import { Ouvrier } from '../../../models/ouvrier';
+import { SignalementService } from '../../../services/signalement/signalement.service';
+import { Signalement } from '../../../models/signalement';
 
 @Component({
   selector: 'app-assigner-ouvrier',
@@ -28,113 +18,86 @@ export class AssignerOuvrierComponent implements OnInit {
 
   selectedOuvrier: Ouvrier | null = null;
   searchTerm: string = '';
+  signalementTrackingId: string | null = null;
+  signalement!: Signalement;
+
 
   constructor(
     private router: Router,
-    private uploadService: UploadServiceService
+    private route: ActivatedRoute,
+    private uploadService: UploadServiceService,
+    private ouvrierService: OuvrierService,
+    private signalementService: SignalementService,
   ) {}
 
   ngOnInit(): void {
-    // Données statiques d'ouvriers pour l'affichage
-    this.ouvriers = [
-      {
-        id: 1,
-        nom: 'Dupont',
-        prenom: 'Jean',
-        specialite: 'Plomberie',
-        disponibilite: 'Libre'
+    //recuperer le tracking ds l'url
+    this.signalementTrackingId = this.route.snapshot.paramMap.get('trackingId');
+
+    // recuperer tous les ouvriers
+    this.ouvrierService.getOuvriers().subscribe({
+      next: (response: any) => {
+        this.ouvriers = response.data;
+        console.log(response);
       },
-      {
-        id: 2,
-        nom: 'Martin',
-        prenom: 'Pierre',
-        specialite: 'Électricité',
-        disponibilite: 'Libre'
-      },
-      {
-        id: 3,
-        nom: 'Bernard',
-        prenom: 'Marie',
-        specialite: 'Menuiserie',
-        disponibilite: 'Libre'
-      },
-      {
-        id: 4,
-        nom: 'Petit',
-        prenom: 'Sophie',
-        specialite: 'Peinture',
-        disponibilite: 'Libre'
-      },
-      {
-        id: 5,
-        nom: 'Robert',
-        prenom: 'Lucas',
-        specialite: 'Maçonnerie',
-        disponibilite: 'Libre'
+      error: (err) => {
+        console.error('Erreur lors de la récupération des ouvriers :', err);
       }
-    ];
+    });
+
+    this.getSignalement();
   }
 
-  // onFileSelected(event: any, ouvrier: Ouvrier) { 
-  //   const file = event.target.files[0];
-  //   if (file) {
-  //     // Vérification du type de fichier
-  //     if (!file.type.startsWith('image/')) {
-  //       ouvrier.uploadStatus = {
-  //         isUploading: false,
-  //         error: 'Veuillez sélectionner une image valide'
-  //       };
-  //       return;
-  //     }
-
-  //     // Vérification de la taille (max 5MB)
-  //     if (file.size > 5 * 1024 * 1024) {
-  //       ouvrier.uploadStatus = {
-  //         isUploading: false,
-  //         error: 'L\'image ne doit pas dépasser 5MB'
-  //       };
-  //       return;
-  //     }
-
-  //     this.uploadPhoto(file, ouvrier);
+  // onSelectionConfirmed(): void {
+  //   if (this.selectedOuvrier) {
+  //     console.log('Ouvrier sélectionné:', this.selectedOuvrier);
+  //     this.router.navigate(['admin/dashboard']);
   //   }
   // }
 
-  // uploadPhoto(file: File, ouvrier: Ouvrier) {
-  //   ouvrier.uploadStatus = {
-  //     isUploading: true
-  //   };
-
-  //   this.uploadService.uploadImage(file).subscribe({
-  //     next: (response) => {
-  //       ouvrier.photo = response.imagePath;
-  //       ouvrier.uploadStatus = {
-  //         isUploading: false,
-  //         success: true
-  //       };
-  //       // Réinitialiser le message de succès après 3 secondes
-  //       setTimeout(() => {
-  //         if (ouvrier.uploadStatus?.success) {
-  //           ouvrier.uploadStatus = {
-  //             isUploading: false
-  //           };
-  //         }
-  //       }, 3000);
-  //     },
-  //     error: (error) => {
-  //       console.error('Erreur lors de l\'upload :', error);
-  //       ouvrier.uploadStatus = {
-  //         isUploading: false,
-  //         error: 'Erreur lors de l\'upload. Veuillez réessayer.'
-  //       };
-  //     }
-  //   });
-  // }
+  // recuperer signalement
+  getSignalement():void{
+    this.signalementService.getSignalementById(this.signalementTrackingId!).subscribe((response: any) => {
+      this.signalement = response.data;
+    });
+  }
 
   onSelectionConfirmed(): void {
     if (this.selectedOuvrier) {
-      console.log('Ouvrier sélectionné:', this.selectedOuvrier);
-      this.router.navigate(['/dashboard']);
+      const trackingId = this.selectedOuvrier.trackingId;
+      const signalementId = this.signalementTrackingId
+      console.log(trackingId);
+      
+      // Supposons que tu as l'id du signalement courant dans une variable signalementId
+      // et l'objet signalement courant dans this.signalement
+      this.signalement.ouvrierUuid = trackingId.toString();
+      
+      this.signalementService.updateSignalement(this.signalement.trackingId, this.signalement).subscribe({
+        next: (updatedSignalement) => {
+          console.log('Signalement mis à jour avec ouvrier:', updatedSignalement);
+
+          //mettre a jour l'ouvrier
+          if (this.selectedOuvrier && this.signalementTrackingId) {
+            // On met à jour le champ signalementActuelId de l'ouvrier sélectionné
+            const ouvrierToUpdate = { ...this.selectedOuvrier, signalementActuelId: this.signalementTrackingId };
+        
+            this.ouvrierService.updateOuvrier(ouvrierToUpdate.trackingId, ouvrierToUpdate).subscribe({
+              next: (updatedOuvrier) => {
+                console.log('Ouvrier mis à jour :', updatedOuvrier);
+                // this.router.navigate(['/dashboard']);
+              },
+              error: (err) => {
+                console.error('Erreur lors de la mise à jour de l\'ouvrier :', err);
+              }
+            });
+          }
+
+          this.router.navigate(['admin/s-details/'+this.signalementTrackingId]);
+        },
+        error: (err) => {
+          console.error('Erreur lors de la mise à jour du signalement:', err);
+        }
+      });
     }
   }
 
@@ -142,6 +105,7 @@ export class AssignerOuvrierComponent implements OnInit {
     this.selectedOuvrier = ouvrier;
   }
 
+ 
   voirProfil(ouvrier: Ouvrier): void {
     console.log('Voir le profil de:', ouvrier);
     // Ici vous pourrez ajouter la navigation vers la page de profil
@@ -157,16 +121,5 @@ export class AssignerOuvrierComponent implements OnInit {
       ouvrier.specialite.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
-
-  // Réinitialiser les messages d'erreur
-  clearError(ouvrier: Ouvrier) {
-    if (ouvrier.uploadStatus?.error) {
-      ouvrier.uploadStatus = {
-        isUploading: false
-      };
-    }
-  }
-
-
 }
 

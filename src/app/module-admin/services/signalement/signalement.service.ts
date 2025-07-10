@@ -16,7 +16,7 @@ export class SignalementService {
     return this.http.get<Signalement[]>(`${this.apiUrl}/all`);
   }
 
-  getSignalementById(id: number): Observable<Signalement> {
+  getSignalementById(id: string): Observable<Signalement> {
     return this.http.get<Signalement>(`${this.apiUrl}/${id}`);
   }
 

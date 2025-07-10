@@ -31,18 +31,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let ouvrier of filterOuvriers()" 
-                            [class.selected-row]="selectedOuvrier?.id === ouvrier.id"
+                        <tr *ngFor="let ouvrier of filterOuvriers();let i = index" 
+                            [class.selected-row]="selectedOuvrier?.trackingId === ouvrier.trackingId"
                             (click)="selectOuvrier(ouvrier)"
                             style="cursor: pointer;">
-                            <td class="text-bold-500">{{ ouvrier.id }}</td>
+                            <td class="text-bold-500">{{ i+1 }}</td>
                             <td>{{ ouvrier.nom }}</td>
                             <td>{{ ouvrier.prenom }}</td>
                             <td>
                                 <span class="badge bg-info">{{ ouvrier.specialite }}</span>
                             </td>
                             <td>
-                                <span class="badge bg-success">{{ ouvrier.disponibilite }}</span>
+                                <span class="badge " 
+                                [ngClass]="ouvrier.signalementActuelId == null ? 'bg-success' : 'bg-danger'">
+                                    {{ ouvrier.signalementActuelId == null ? 'Libre' : 'Occupé' }}
+                                </span>
                             </td>
                             <td>
                                 <button class="btn btn-sm btn-outline-secondary" 

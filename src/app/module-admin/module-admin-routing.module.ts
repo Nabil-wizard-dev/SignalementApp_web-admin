@@ -22,7 +22,7 @@ const routes: Routes = [
       //personnel
       { path: 'addAutority', component: AddAutorityComponent, canActivate: [AuthentificationGuard] },
       { path: 'addOuvrier', component: AddOuvrierComponent, canActivate: [AuthentificationGuard] },
-      { path: 's-addOuvrier', component: AssignerOuvrierComponent, canActivate: [AuthentificationGuard] },
+      { path: 's-addOuvrier/:trackingId', component: AssignerOuvrierComponent, canActivate: [AuthentificationGuard] },
       // signalement
       { path: 'signalement', component: LesSignalementComponent, canActivate: [AuthentificationGuard] },
       { path: 'addSignalement', component: AddSignalementComponent, canActivate: [AuthentificationGuard] },

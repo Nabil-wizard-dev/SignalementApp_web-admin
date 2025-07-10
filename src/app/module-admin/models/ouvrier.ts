@@ -12,7 +12,7 @@ export interface Ouvrier {
    role: string;
    
    serviceId: number;
-   signalementActuelId:number;
+   signalementActuelId:string;
    specialite:string
      
 

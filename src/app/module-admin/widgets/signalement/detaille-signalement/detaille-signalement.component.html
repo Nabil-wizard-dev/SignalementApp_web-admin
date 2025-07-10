@@ -47,51 +47,91 @@
                                             <p class="form-control-static text-muted">{{signalement.statut}}</p>
                                         </div>
 
-                                        <!--  assigné ouvrier -->
-                                        <div class="mb-3">
-                                            <label class="form-label fw-bold text-primary">Ouvrier assigné</label>
-                                            <div class="d-flex align-items-center">
-                                                <div class="me-2">
-                                                    <img src="assets/images/faces/8.jpg" 
-                                                         class="rounded-circle"
-                                                         alt="Avatar utilisateur"
-                                                         style="width: 40px; height: 40px; object-fit: cover;">
-                                                </div>
 
-                                                <button class=" btn btn-outline-primary  me-3 d-flex align-items-center">
-                                                    <i class="fas fa-user me-2"></i>
-                                                    <span>Voir le profil </span> 
-                                                    <i class="fas fa-arrow-right ms-2"></i>
-                                                </button>
+                                        <div class=" flex items-center justify-between w-full max-w-5xl mx-auto">
+                                                <!--  assigné ouvrier -->
+                                            <div class="mb-3">
+                                                <label class="form-label fw-bold text-primary">Ouvrier assigné</label>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="me-2">
+                                                        <img src="assets/images/faces/8.jpg" 
+                                                            class="rounded-circle"
+                                                            alt="Avatar utilisateur"
+                                                            style="width: 40px; height: 40px; object-fit: cover;">
+                                                    </div>
+
+                                                    <button class=" btn btn-outline-primary  me-3 d-flex align-items-center">
+                                                        <i class="fas fa-user me-2"></i>
+                                                        <span>Voir le profil </span> 
+                                                        <i class="fas fa-arrow-right ms-2"></i>
+                                                    </button>
+                                                    
+                                                    
+                                                    <!--  navigation vers la page d'assignation d'ouvrier -->
+                                                    <button 
+                                                    [routerLink]="['/s-addOuvrier', signalement.trackingId]" 
+                                                    role="link" 
+                                                    class="btn btn-outline-primary d-flex align-items-center">
+                                                      <i class="fas fa-user me-2"></i>
+                                                      <span>assigner un ouvrier </span> 
+                                                      <i class="fas fa-arrow-right ms-2"></i>
+                                                  </button>
+
+                                                </div>
+                                            </div>
+
+                                            <!-- citoyen -->
+                                            <div class="mb-3">
+                                                <label class="form-label fw-bold text-primary">Citoyen</label>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="me-2">
+                                                        <img src="assets/images/faces/1.jpg" 
+                                                            class="rounded-circle"
+                                                            alt="Avatar utilisateur"
+                                                            style="width: 40px; height: 40px; object-fit: cover;">
+                                                    </div>
+                                                    <button class="btn btn-outline-primary d-flex align-items-center">
+                                                        <i class="fas fa-user me-2"></i>
+                                                        <span>Voir le profil </span> 
+                                                        <i class="fas fa-arrow-right ms-2"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <!-- traitement  -->
+                                             <div class="w-full items-center justify-content-center">
+
+                                                 <hr class="mx-auto w-1/2 border-t-2 border-gray-300 my-6">
+                                             </div>
+                                              
+
+                                            <div class="mb-3">
+                                                <label class="form-label fw-bold text-primary">activer la tache</label>
+                                                <div class="d-flex align-items-center">
+                                                    <button class="btn btn-outline-primary d-flex align-items-center">
+                                                        <i class="fas fa-user me-2"></i>
+                                                        <span>activer </span> 
+                                                        <i class="fas fa-arrow-right ms-2"></i>
+                                                    </button>
+                                                </div>
                                                 
-                                                <button routerLink="/s-addOuvrier" role="link" class="btn btn-outline-primary d-flex align-items-center">
-                                                    <i class="fas fa-user me-2"></i>
-                                                    <span>assigner un ouvrier </span> 
-                                                    <i class="fas fa-arrow-right ms-2"></i>
-                                                </button>
                                             </div>
-                                        </div>
 
-                                        <!-- citoyen -->
-                                        <div class="mb-3">
-                                            <label class="form-label fw-bold text-primary">Citoyen</label>
-                                            <div class="d-flex align-items-center">
-                                                <div class="me-2">
-                                                    <img src="assets/images/faces/1.jpg" 
-                                                         class="rounded-circle"
-                                                         alt="Avatar utilisateur"
-                                                         style="width: 40px; height: 40px; object-fit: cover;">
+                                            <!-- marquer resolu  -->
+                                            <div class="mb-3">
+                                                <label class="form-label fw-bold text-primary">Marquer resolu</label>
+                                                <div class="d-flex align-items-center">
+                                                    <button class="btn btn-outline-primary d-flex align-items-center">
+                                                        <i class="fas fa-user me-2"></i>
+                                                        <span>Finaliser</span> 
+                                                        <i class="fas fa-arrow-right ms-2"></i>
+                                                    </button>
                                                 </div>
-                                                <button class="btn btn-outline-primary d-flex align-items-center">
-                                                    <i class="fas fa-user me-2"></i>
-                                                    <span>Voir le profil </span> 
-                                                    <i class="fas fa-arrow-right ms-2"></i>
-                                                </button>
                                             </div>
-                                        </div>
 
-                                        
-      
+
+                                        </div>    
+
                                     </div>
                                 </div>
                             </div>

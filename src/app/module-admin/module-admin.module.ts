@@ -20,6 +20,9 @@ import { UploadTesterComponent } from './widgets/test/upload-tester/upload-teste
 import { HttpClientModule } from '@angular/common/http';
 import { AssignerOuvrierComponent } from './widgets/signalement/assigner-ouvrier/assigner-ouvrier.component';
 import { SafeUrlPipe } from './pipes/safe-url.pipe';
+import { ProfileOuvrierComponent } from './widgets/personnel/ouvrier/profile-ouvrier/profile-ouvrier.component';
+import { ProfileAutoriteComponent } from './widgets/personnel/autorite/profile-autorite/profile-autorite.component';
+
 
 @NgModule({
   declarations: [
@@ -36,7 +39,10 @@ import { SafeUrlPipe } from './pipes/safe-url.pipe';
     AddOuvrierComponent,
     AddSignalementComponent,
     UploadTesterComponent,
-    AssignerOuvrierComponent
+    AssignerOuvrierComponent,
+    ProfileOuvrierComponent,
+    ProfileAutoriteComponent,
+    
   ],
   imports: [
     CommonModule,

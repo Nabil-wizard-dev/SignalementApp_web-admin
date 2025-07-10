@@ -25,7 +25,7 @@ export class OuvrierService {
     return this.http.post<Ouvrier>(`${this.apiUrl}`, Ouvrier);
   }
 
-  updateOuvrier(id: number, Ouvrier: Ouvrier): Observable<Ouvrier> {
+  updateOuvrier(id: string, Ouvrier: Ouvrier): Observable<Ouvrier> {
     return this.http.put<Ouvrier>(`${this.apiUrl}/update/${id}`, Ouvrier);
   }
 
