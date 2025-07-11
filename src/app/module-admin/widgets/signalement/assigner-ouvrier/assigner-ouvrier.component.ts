@@ -6,6 +6,8 @@ import { OuvrierService } from '../../../services/ouvrier/ouvrier.service';
 import { Ouvrier } from '../../../models/ouvrier';
 import { SignalementService } from '../../../services/signalement/signalement.service';
 import { Signalement } from '../../../models/signalement';
+import { TacheService } from '../../../services/tache/tache.service';
+import { Tache } from '../../../models/tache';
 
 @Component({
   selector: 'app-assigner-ouvrier',
@@ -28,6 +30,7 @@ export class AssignerOuvrierComponent implements OnInit {
     private uploadService: UploadServiceService,
     private ouvrierService: OuvrierService,
     private signalementService: SignalementService,
+    private tacheService: TacheService
   ) {}
 
   ngOnInit(): void {
@@ -84,7 +87,17 @@ export class AssignerOuvrierComponent implements OnInit {
             this.ouvrierService.updateOuvrier(ouvrierToUpdate.trackingId, ouvrierToUpdate).subscribe({
               next: (updatedOuvrier) => {
                 console.log('Ouvrier mis à jour :', updatedOuvrier);
-                // this.router.navigate(['/dashboard']);
+                //logique pour la creation de la tache
+                const tache:Tache = {signalementId:this.signalementTrackingId!,active:false,resolu:false}
+                this.tacheService.createTache(tache).subscribe({
+                  next: (tache) => {
+                    console.log('tache creer : ',tache);
+                    
+                  },error: (err) => {
+                    console.error('erreur lors de la creation de la tache: ',err);
+                  },
+                })
+
               },
               error: (err) => {
                 console.error('Erreur lors de la mise à jour de l\'ouvrier :', err);

@@ -100,11 +100,10 @@
 
                                             <!-- traitement  -->
                                              <div class="w-full items-center justify-content-center">
-
                                                  <hr class="mx-auto w-1/2 border-t-2 border-gray-300 my-6">
                                              </div>
                                               
-
+                                            
                                             <div class="mb-3">
                                                 <label class="form-label fw-bold text-primary">activer la tache</label>
                                                 <div class="d-flex align-items-center">
@@ -113,8 +112,7 @@
                                                         <span>activer </span> 
                                                         <i class="fas fa-arrow-right ms-2"></i>
                                                     </button>
-                                                </div>
-                                                
+                                                </div>      
                                             </div>
 
                                             <!-- marquer resolu  -->
@@ -128,7 +126,6 @@
                                                     </button>
                                                 </div>
                                             </div>
-
 
                                         </div>    
 
@@ -179,9 +176,9 @@
                                             <a class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill"
                                                 href="#v-pills-profile" role="tab" aria-controls="v-pills-profile"
                                                 aria-selected="false">video</a>
-                                            <a class="nav-link" id="v-pills-messages-tab" data-bs-toggle="pill"
+                                            <!-- <a class="nav-link" id="v-pills-messages-tab" data-bs-toggle="pill"
                                                 href="#v-pills-messages" role="tab" aria-controls="v-pills-messages"
-                                                aria-selected="false">audio</a>
+                                                aria-selected="false">audio</a> -->
                                         </div>
                                     </div>
                                     <div class="col-9">
@@ -194,10 +191,21 @@
                                                 <div class="card-body">
                                                     <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
                                                         <div class="carousel-inner">
+                                                            
+                                                        
+
+                                    
                                                             <div class="carousel-item active">
                                                                 <img src="assets/images/samples/banana.jpg" class="d-block w-100"
                                                                     alt="...">
                                                             </div>
+                                                            @for (path of photoFichiersPaths; track $index) {
+
+                                                                <div class="carousel-item active">
+                                                                    <img [src]=" 'http://localhost:8090/Media/images/1752174394691Capture d%27écran 2025-05-21 204133.png' "  class="d-block w-100"
+                                                                        alt="...">
+                                                                </div>
+                                                             } 
                                                             <div class="carousel-item">
                                                                 <img src="assets/images/samples/bg-mountain.jpg" class="d-block w-100"
                                                                     alt="...">
@@ -247,9 +255,9 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="tab-pane fade" id="v-pills-messages" role="tabpanel"
+                                            <!-- <div class="tab-pane fade" id="v-pills-messages" role="tabpanel"
                                                 aria-labelledby="v-pills-messages-tab">
-                                                <!-- Audio -->
+                                                // audio
                                                 <div class="card">
                                                     <div class="card-body">
                                                         <div class="audio-player bg-light p-4 rounded-lg shadow">
@@ -272,7 +280,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div> -->
                                         </div>
                                     </div>
                                 </div>

@@ -22,7 +22,7 @@ export class TacheService {
   }
 
   createTache(Tache: Tache): Observable<Tache> {
-    return this.http.post<Tache>(`${this.apiUrl}`, Tache);
+    return this.http.post<Tache>(`${this.apiUrl}/add`, Tache);
   }
 
   updateTache(id: string, Tache: Tache): Observable<Tache> {

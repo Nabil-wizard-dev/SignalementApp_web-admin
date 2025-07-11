@@ -7,6 +7,7 @@ export interface Signalement {
   typeSignalement: string,
   serviceId: number,
   fichiers: string[],
+  fichiersPaths: string[],
   commentaireService: string,
   priorite: number,
   latitude: string,
