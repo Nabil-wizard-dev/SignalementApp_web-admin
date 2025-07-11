@@ -9,12 +9,21 @@ import { AuthentificationService } from '../../../module-auth/services/authentif
   styleUrl: './sidebar.component.css'
 })
 export class SidebarComponent {
+  // Ajout d'un objet pour suivre l'état ouvert/fermé de chaque sous-menu
+  submenus: { [key: string]: boolean } = {};
+
   constructor(private authService: AuthentificationService, private router: Router) { }
 
+  toggleSubmenu(menu: string) {
+    this.submenus[menu] = !this.submenus[menu];
+  }
+
+  isSubmenuOpen(menu: string): boolean {
+    return !!this.submenus[menu];
+  }
 
   logout() {
     this.authService.logout();
     this.router.navigate(['auth/login']);
   }
-
 }
