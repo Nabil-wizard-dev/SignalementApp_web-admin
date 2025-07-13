@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment.development';
 import { Observable } from 'rxjs';
@@ -28,6 +28,29 @@ export class OuvrierService {
   updateOuvrier(id: string, Ouvrier: Ouvrier): Observable<Ouvrier> {
     return this.http.put<Ouvrier>(`${this.apiUrl}/update/${id}`, Ouvrier);
   }
+
+  updateOuvrierSignalementActuId(id: string, signalementActuelId:number):Observable<any>{
+    return this.http.put<any>(`${this.apiUrl}/updateOuvrierSignalementActuId/${id}`, signalementActuelId);
+  }
+
+  // updateOuvrierSignalementActuId(id: string, signalementActuelId: string): Observable<Ouvrier> {
+  //   // Envoyer un objet JSON avec le UUID
+  //   const updateData = {
+  //     signalementActuelId: signalementActuelId
+  //   };
+    
+  //   console.log('Données envoyées à l\'API:', updateData);
+    
+  //   return this.http.put<Ouvrier>(
+  //     `${this.apiUrl}/updateOuvrierSignalementActuId/${id}`,
+  //     updateData,
+  //     {
+  //       headers: new HttpHeaders({
+  //         'Content-Type': 'application/json'
+  //       })
+  //     }
+  //   );
+  // }
 
   deleteOuvrier(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);

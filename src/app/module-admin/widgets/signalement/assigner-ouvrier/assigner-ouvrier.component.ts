@@ -51,66 +51,93 @@ export class AssignerOuvrierComponent implements OnInit {
     this.getSignalement();
   }
 
-  // onSelectionConfirmed(): void {
-  //   if (this.selectedOuvrier) {
-  //     console.log('Ouvrier sélectionné:', this.selectedOuvrier);
-  //     this.router.navigate(['admin/dashboard']);
-  //   }
-  // }
+  
 
   // recuperer signalement
-  getSignalement():void{
-    this.signalementService.getSignalementById(this.signalementTrackingId!).subscribe((response: any) => {
-      this.signalement = response.data;
+  getSignalement(): void {
+    if (!this.signalementTrackingId) {
+      console.error('signalementTrackingId est null ou undefined');
+      return;
+    }
+    
+    console.log('Récupération du signalement avec ID:', this.signalementTrackingId);
+    
+    this.signalementService.getSignalementById(this.signalementTrackingId).subscribe({
+      next: (response: any) => {
+        this.signalement = response.data;
+        console.log('Signalement chargé:', this.signalement);
+      },
+      error: (err) => {
+        console.error('Erreur lors de la récupération du signalement:', err);
+      }
     });
   }
 
   onSelectionConfirmed(): void {
-    if (this.selectedOuvrier) {
-      const trackingId = this.selectedOuvrier.trackingId;
-      const signalementId = this.signalementTrackingId
-      console.log(trackingId);
+    if (this.selectedOuvrier && this.signalement) {
+      const ouvrierId = this.selectedOuvrier.trackingId;
+      const signalementId = this.signalement.trackingId;
+      console.log('Ouvrier ID:', ouvrierId);
+      console.log('Signalement ID:', signalementId);
       
-      // Supposons que tu as l'id du signalement courant dans une variable signalementId
-      // et l'objet signalement courant dans this.signalement
-      this.signalement.ouvrierUuid = trackingId.toString();
+      // Vérifier que les données sont valides
+      if (!ouvrierId || !signalementId) {
+        console.error('Données manquantes: ouvrierId ou signalementId');
+        return;
+      }
+      
+      // Mettre à jour le signalement avec l'ouvrier assigné
+      this.signalement.ouvrierUuid = ouvrierId.toString();
       
       this.signalementService.updateSignalement(this.signalement.trackingId, this.signalement).subscribe({
         next: (updatedSignalement) => {
           console.log('Signalement mis à jour avec ouvrier:', updatedSignalement);
 
-          //mettre a jour l'ouvrier
-          if (this.selectedOuvrier && this.signalementTrackingId) {
-            // On met à jour le champ signalementActuelId de l'ouvrier sélectionné
-            const ouvrierToUpdate = { ...this.selectedOuvrier, signalementActuelId: this.signalementTrackingId };
-        
-            this.ouvrierService.updateOuvrier(ouvrierToUpdate.trackingId, ouvrierToUpdate).subscribe({
-              next: (updatedOuvrier) => {
-                console.log('Ouvrier mis à jour :', updatedOuvrier);
-                //logique pour la creation de la tache
-                const tache:Tache = {signalementId:this.signalementTrackingId!,active:false,resolu:false}
-                this.tacheService.createTache(tache).subscribe({
-                  next: (tache) => {
-                    console.log('tache creer : ',tache);
-                    
-                  },error: (err) => {
-                    console.error('erreur lors de la creation de la tache: ',err);
-                  },
-                })
-
-              },
-              error: (err) => {
-                console.error('Erreur lors de la mise à jour de l\'ouvrier :', err);
-              }
-            });
-          }
-
-          this.router.navigate(['admin/s-details/'+this.signalementTrackingId]);
+          // Mettre à jour l'ouvrier
+          this.ouvrierService.updateOuvrierSignalementActuId(ouvrierId, signalementId).subscribe({
+            next: (data) => {
+              console.log('Ouvrier mis à jour :', data);
+              
+              // Créer la tâche
+              const tache: Tache = {
+                signalementId: this.signalementTrackingId!,
+                active: false,
+                resolu: false
+              };
+              
+              this.tacheService.createTache(tache).subscribe({
+                next: (tache) => {
+                  console.log('Tâche créée : ', tache);
+                  
+                  // Navigation seulement après que toutes les opérations soient terminées
+                  this.router.navigate(['admin/s-details/' + this.signalementTrackingId]);
+                },
+                error: (err) => {
+                  console.error('Erreur lors de la création de la tâche: ', err);
+                  // Navigation même en cas d'erreur de création de tâche
+                  this.router.navigate(['admin/s-details/' + this.signalementTrackingId]);
+                }
+              });
+            },
+            error: (err) => {
+              console.error('Erreur lors de la mise à jour de l\'ouvrier :', err);
+              // Navigation même en cas d'erreur de mise à jour de l'ouvrier
+              this.router.navigate(['admin/s-details/' + this.signalementTrackingId]);
+            }
+          });
         },
         error: (err) => {
           console.error('Erreur lors de la mise à jour du signalement:', err);
         }
       });
+    } else {
+      console.error('Ouvrier ou signalement non sélectionné/chargé');
+      if (!this.selectedOuvrier) {
+        console.error('Aucun ouvrier sélectionné');
+      }
+      if (!this.signalement) {
+        console.error('Signalement non chargé');
+      }
     }
   }
 

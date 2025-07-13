@@ -69,9 +69,10 @@
     <div class="row mt-4">
         <div class="col-12 text-center">
             <button class="btn btn-primary" 
-                    [disabled]="!selectedOuvrier"
+                    [disabled]="!selectedOuvrier || !signalement"
                     (click)="onSelectionConfirmed()">
-                <i class="bi bi-check-lg"></i> Sélectionner cet ouvrier
+                <i class="bi bi-check-lg"></i> 
+                {{ !signalement ? 'Chargement...' : 'Sélectionner cet ouvrier' }}
             </button>
         </div>
     </div>
