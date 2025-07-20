@@ -5,7 +5,8 @@ import { UploadServiceService } from '../../../services/uploads/upload-service.s
   selector: 'app-upload-tester',
   standalone: false,
   templateUrl: './upload-tester.component.html',
-  styleUrl: './upload-tester.component.css'
+  styleUrl: './upload-tester.component.css',
+  
 })
 export class UploadTesterComponent {
 

@@ -1,0 +1,95 @@
+<section class="section">
+   <div class="col-md-12">
+      <div class="card w-full">
+         <div class="card-header">
+            <h5 class="card-title">Horizontal Navs</h5>
+         </div>
+         <div class="card-body">
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+               <li class="nav-item" role="presentation">
+                  <a class="nav-link active" id="home-tab" data-bs-toggle="tab" href="#Generalités" role="tab"
+                     aria-controls="home" aria-selected="true">Generalités</a>
+               </li>
+               <li class="nav-item" role="presentation">
+                  <a class="nav-link" id="profile-tab" data-bs-toggle="tab" href="#composentes" role="tab"
+                     aria-controls="profile" aria-selected="false">Composentes</a>
+               </li>
+               <li class="nav-item" role="presentation">
+                  <a class="nav-link" id="contact-tab" data-bs-toggle="tab" href="#timeline" role="tab"
+                     aria-controls="contact" aria-selected="false">Timeline</a>
+               </li>
+            </ul>
+            <div class="tab-content" id="myTabContent">
+               <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+
+                  <div class="d-flex gap-3">
+                     <div class="">
+                        <h4 class="text-center">Devis Ouvrier</h4>
+                        <img src="assets/images/samples/banana.jpg" class="d-block w-full" alt="...">
+                     </div>
+
+                     <hr class="vertical-divider mt-5">
+                     
+                     <div class="w-full">
+                        <h4 class="text-center">Generalités</h4>
+                        <div class="mb-3">
+                           <label class="form-label fw-bold text-primary">Date Debut</label>
+                           <p class="form-control-static text-muted">{{tache?.dateDebut}}</p>
+                        </div>
+
+                        <div class="mb-5">
+                           <label class="form-label fw-bold text-primary">Date Fin</label>
+                           <p class="form-control-static text-muted">{{tache?.dateFin}}</p>
+                        </div>
+                        
+                        <hr class="mt-5">
+
+                        <div class="d-flex gap-3">
+                           <button *ngIf="!tache?.activer" class="btn btn-outline-primary d-flex align-items-center" (click)="activerTache()">
+                              <i class="fas fa-user me-2"></i>
+                              <span>activer La tache</span>
+                              <i class="fas fa-arrow-right ms-2"></i>
+                           </button>
+
+                           <button *ngIf="!tache?.resolu" class="btn btn-outline-primary d-flex align-items-center" (click)="marquerTacheResolu()">
+                              <i class="fas fa-user me-2"></i>
+                              <span>Finaliser la Tache</span>
+                              <i class="fas fa-arrow-right ms-2"></i>
+                           </button>
+                        </div>
+                     </div>
+                  </div>
+
+
+
+               </div>
+               <div class="tab-pane fade" id="composentes" role="tabpanel" aria-labelledby="profile-tab">
+                  <nz-collapse [nzAccordion]="true">
+                     <nz-collapse-panel *ngFor="let item of etatsDeTache; let i = index"
+                        [nzHeader]="'État de tâche ' + (i+1)" [nzActive]="i === 0">
+
+                        <div class="d-flex gap-3">
+                           <img src="assets/images/samples/banana.jpg" class="d-block w-50" alt="...">
+                           <hr class="vertical-divider ">
+                           <div>
+                              <h4>État de tâche {{(i+1)}}</h4>
+                              <p>{{item.description}}</p>
+                           </div>
+                        </div>
+                     </nz-collapse-panel>
+                  </nz-collapse>
+               </div>
+               <div class="tab-pane fade" id="timeline" role="tabpanel" aria-labelledby="contact-tab">
+                  <br>
+                  <nz-timeline nzMode="alternate" [nzReverse]="true" [nzPending]="'Chargement en cours...'">
+                     <nz-timeline-item *ngFor="let etat of etatsDeTache; let i = index" nzLabel="2025-02-11"
+                        nzColor="blue">
+                        {{ etat.description }}
+                     </nz-timeline-item>
+                  </nz-timeline>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</section>

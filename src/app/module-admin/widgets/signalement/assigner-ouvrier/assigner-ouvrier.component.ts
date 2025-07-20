@@ -20,7 +20,7 @@ export class AssignerOuvrierComponent implements OnInit {
 
   selectedOuvrier: Ouvrier | null = null;
   searchTerm: string = '';
-  signalementTrackingId: string | null = null;
+  signalementTrackingId!: string | null;
   signalement!: Signalement;
 
 
@@ -31,7 +31,7 @@ export class AssignerOuvrierComponent implements OnInit {
     private ouvrierService: OuvrierService,
     private signalementService: SignalementService,
     private tacheService: TacheService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     //recuperer le tracking ds l'url
@@ -51,7 +51,7 @@ export class AssignerOuvrierComponent implements OnInit {
     this.getSignalement();
   }
 
-  
+
 
   // recuperer signalement
   getSignalement(): void {
@@ -59,9 +59,9 @@ export class AssignerOuvrierComponent implements OnInit {
       console.error('signalementTrackingId est null ou undefined');
       return;
     }
-    
+
     console.log('Récupération du signalement avec ID:', this.signalementTrackingId);
-    
+
     this.signalementService.getSignalementById(this.signalementTrackingId).subscribe({
       next: (response: any) => {
         this.signalement = response.data;
@@ -79,16 +79,16 @@ export class AssignerOuvrierComponent implements OnInit {
       const signalementId = this.signalement.trackingId;
       console.log('Ouvrier ID:', ouvrierId);
       console.log('Signalement ID:', signalementId);
-      
+
       // Vérifier que les données sont valides
       if (!ouvrierId || !signalementId) {
         console.error('Données manquantes: ouvrierId ou signalementId');
         return;
       }
-      
+
       // Mettre à jour le signalement avec l'ouvrier assigné
       this.signalement.ouvrierUuid = ouvrierId.toString();
-      
+
       this.signalementService.updateSignalement(this.signalement.trackingId, this.signalement).subscribe({
         next: (updatedSignalement) => {
           console.log('Signalement mis à jour avec ouvrier:', updatedSignalement);
@@ -97,18 +97,21 @@ export class AssignerOuvrierComponent implements OnInit {
           this.ouvrierService.updateOuvrierSignalementActuId(ouvrierId, signalementId).subscribe({
             next: (data) => {
               console.log('Ouvrier mis à jour :', data);
-              
+
               // Créer la tâche
               const tache: Tache = {
                 signalementId: this.signalementTrackingId!,
-                active: false,
-                resolu: false
+                activer: true,
+                resolu: false,
+                dateDebut:null,
+                dateFin: null,
+                etatDeTacheIds: [], // ou null
+                fichierDevis: null!,
               };
-              
+
               this.tacheService.createTache(tache).subscribe({
                 next: (tache) => {
                   console.log('Tâche créée : ', tache);
-                  
                   // Navigation seulement après que toutes les opérations soient terminées
                   this.router.navigate(['admin/s-details/' + this.signalementTrackingId]);
                 },
@@ -145,7 +148,7 @@ export class AssignerOuvrierComponent implements OnInit {
     this.selectedOuvrier = ouvrier;
   }
 
- 
+
   voirProfil(ouvrier: Ouvrier): void {
     console.log('Voir le profil de:', ouvrier);
     // Ici vous pourrez ajouter la navigation vers la page de profil
@@ -154,8 +157,8 @@ export class AssignerOuvrierComponent implements OnInit {
 
   filterOuvriers(): Ouvrier[] {
     if (!this.searchTerm) return this.ouvriers;
-    
-    return this.ouvriers.filter(ouvrier => 
+
+    return this.ouvriers.filter(ouvrier =>
       ouvrier.nom.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
       ouvrier.prenom.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
       ouvrier.specialite.toLowerCase().includes(this.searchTerm.toLowerCase())

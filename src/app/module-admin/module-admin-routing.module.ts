@@ -11,11 +11,12 @@ import { AddSignalementComponent } from './widgets/signalement/add-signalement/a
 import { DetailleSignalementComponent } from './widgets/signalement/detaille-signalement/detaille-signalement.component';
 import { UploadTesterComponent } from './widgets/test/upload-tester/upload-tester.component';
 import { AssignerOuvrierComponent } from './widgets/signalement/assigner-ouvrier/assigner-ouvrier.component';
+import { TacheComponent } from './widgets/signalement/tache/tache.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: LayoutComponent, 
+    component: LayoutComponent,
     children: [
       { path: 'dashboard', component: DashboardComponent, canActivate: [AuthentificationGuard] },
       { path: 'upload', component: UploadTesterComponent, canActivate: [AuthentificationGuard] },
@@ -27,6 +28,7 @@ const routes: Routes = [
       { path: 'signalement', component: LesSignalementComponent, canActivate: [AuthentificationGuard] },
       { path: 'addSignalement', component: AddSignalementComponent, canActivate: [AuthentificationGuard] },
       { path: 's-details/:id', component: DetailleSignalementComponent, canActivate: [AuthentificationGuard] },
+      { path: 'tache/:id', component: TacheComponent, canActivate: [AuthentificationGuard] },
     ]
   }
 ];

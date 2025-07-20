@@ -1,10 +1,10 @@
 export interface Tache {
    trackingId?:string ;
-   dateDebut?: string;
-   dateFin?: string;
+   dateDebut: string | null;
+   dateFin: string | null;
    fichierDevis?:string;
-   active?: boolean;
-   resolu?: boolean;
+   activer: boolean;
+   resolu: boolean ;
    signalementId: string;
-   etatDeTacheIds?: string[];  
+   etatDeTacheIds: string[];  
 }

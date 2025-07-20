@@ -15,5 +15,4 @@ export interface Ouvrier {
    signalementActuelId:string;
    specialite:string
      
-
 }

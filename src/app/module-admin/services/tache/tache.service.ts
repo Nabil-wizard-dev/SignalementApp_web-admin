@@ -17,8 +17,20 @@ export class TacheService {
     return this.http.get<Tache[]>(`${this.apiUrl}/all`);
   }
 
-  getTacheById(id: number): Observable<Tache> {
+  getTacheById(id: string): Observable<Tache> {
     return this.http.get<Tache>(`${this.apiUrl}/${id}`);
+  }
+
+  setTacheResolu(id: string): Observable<Tache> {
+    return this.http.get<Tache>(`${this.apiUrl}/setResolu/${id}`);
+  }
+
+  setTacheActiver(id: string): Observable<Tache> {
+    return this.http.get<Tache>(`${this.apiUrl}/setActiver/${id}`);
+  }
+
+  getTacheBysignalement(id: number): Observable<Tache> {
+    return this.http.get<Tache>(`${this.apiUrl}/bysignalement/${id}`);
   }
 
   createTache(Tache: Tache): Observable<Tache> {

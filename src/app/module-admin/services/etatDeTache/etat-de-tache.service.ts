@@ -9,7 +9,7 @@ import { EtatDeTache } from '../../models/etatDeTache';
 })
 export class EtatDeEtatDeEtatDeTacheService {
 
-  private apiUrl = `${environment.apiUrl}/api/etatDeTaches`;
+  private apiUrl = `${environment.apiUrl}/api/etatsDeTaches`;
 
   constructor(private http: HttpClient) { }
 
@@ -23,6 +23,10 @@ export class EtatDeEtatDeEtatDeTacheService {
 
   createEtatDeTache(EtatDeTache: EtatDeTache): Observable<EtatDeTache> {
     return this.http.post<EtatDeTache>(`${this.apiUrl}/add`, EtatDeTache);
+  }
+
+  getEtatsByTache(id: string): Observable<EtatDeTache[]> {
+    return this.http.get<EtatDeTache[]>(`${this.apiUrl}/allByTache/${id}`);
   }
 
   updateEtatDeTache(id: string, EtatDeTache: EtatDeTache): Observable<EtatDeTache> {

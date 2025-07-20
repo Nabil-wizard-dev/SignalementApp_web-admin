@@ -29,15 +29,18 @@
             <span>Signalements</span>
           </a>
           <ul class="submenu" *ngIf="isSubmenuOpen('signalement')">
-            <li class="submenu-item">
-              <a>Traitement</a>
-            </li>
-            <li class="submenu-item">
-              <a>Dictionnaire</a>
-            </li>
-            <li class="submenu-item">
-              <a>Filtrage</a>
-            </li>
+            <!-- add signalement -->
+            <a routerLink="./addSignalement" class="sidebar-link">
+              <i class="bi bi-file-earmark-plus"></i>
+              <span>Ajouter</span>
+            </a>
+
+            <!-- Bibliotheque signalement -->
+            <a routerLink="./signalement" class="sidebar-link">
+              <i class="bi bi-file-earmark-plus"></i>
+              <span>Les signalements</span>
+            </a>
+
           </ul>
         </li>
 
@@ -67,15 +70,29 @@
             <span>Personnel</span>
           </a>
           <ul class="submenu" *ngIf="isSubmenuOpen('personnel')">
-            <li class="submenu-item">
+
+            <!-- add autorite -->
+              <a routerLink="./addAutority" class="sidebar-link">
+                <i class="bi bi-person-plus"></i>
+                <span>ajouter autoriter</span>
+              </a>
+
+            <!-- add ouvirer -->
+              <a routerLink="./addOuvrier" class="sidebar-link">
+                <i class="bi bi-person-plus"></i>
+                <span>ajouter ouvrier</span>
+              </a>
+
+            <!-- <li class="submenu-item">
               <a>Agenda</a>
             </li>
             <li class="submenu-item">
-              <a>Traitement</a>
+              <a>Traitement</a>  
             </li>
+
             <li class="submenu-item">
               <a>Suivi/visionnage</a>
-            </li>
+            </li> -->
           </ul>
         </li>
 
@@ -116,47 +133,6 @@
         </li>
 
         <hr>
-
-        <!-- add autorite -->
-        <li class="sidebar-item">
-          <a routerLink="./addAutority" class="sidebar-link">
-            <i class="bi bi-person-plus"></i>
-            <span>ajouter autoriter</span>
-          </a>
-        </li>
-
-        <!-- add ouvirer -->
-        <li class="sidebar-item">
-          <a routerLink="./addOuvrier" class="sidebar-link">
-            <i class="bi bi-person-plus"></i>
-            <span>ajouter ouvrier</span>
-          </a>
-        </li>
-
-        <!-- add signalement -->
-        <li class="sidebar-item">
-          <a routerLink="./addSignalement" class="sidebar-link">
-            <i class="bi bi-file-earmark-plus"></i>
-            <span>ajouter signalement</span>
-          </a>
-        </li>
-        <!-- Bibliotheque signalement -->
-        <li class="sidebar-item">
-          <a routerLink="./signalement" class="sidebar-link">
-            <i class="bi bi-file-earmark-plus"></i>
-            <span>voir signalements</span>
-          </a>
-        </li>
-
-
-        <!-- uploads -->
-        <li class="sidebar-item">
-          <a routerLink="./upload" class="sidebar-link">
-            <i class="bi bi-file-earmark-plus"></i>
-            <span>upload</span>
-          </a>
-        </li>
-
 
         <li class="sidebar-item" role="button">
           <a class="sidebar-link" (click)="logout()">

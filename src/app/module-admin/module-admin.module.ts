@@ -22,6 +22,10 @@ import { AssignerOuvrierComponent } from './widgets/signalement/assigner-ouvrier
 import { SafeUrlPipe } from './pipes/safe-url.pipe';
 import { ProfileOuvrierComponent } from './widgets/personnel/ouvrier/profile-ouvrier/profile-ouvrier.component';
 import { ProfileAutoriteComponent } from './widgets/personnel/autorite/profile-autorite/profile-autorite.component';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzCollapseModule } from 'ng-zorro-antd/collapse';
+import { TacheComponent } from './widgets/signalement/tache/tache.component';
+import { NzTimelineModule } from 'ng-zorro-antd/timeline';
 
 
 @NgModule({
@@ -42,14 +46,18 @@ import { ProfileAutoriteComponent } from './widgets/personnel/autorite/profile-a
     AssignerOuvrierComponent,
     ProfileOuvrierComponent,
     ProfileAutoriteComponent,
-    
+    TacheComponent,
+     
   ],
   imports: [
     CommonModule,
     FormsModule,
     ModuleAdminRoutingModule,
     HttpClientModule,
-    SafeUrlPipe
+    SafeUrlPipe,
+    NzButtonModule,
+    NzCollapseModule,
+    NzTimelineModule
   ],
   exports: [
     AssignerOuvrierComponent

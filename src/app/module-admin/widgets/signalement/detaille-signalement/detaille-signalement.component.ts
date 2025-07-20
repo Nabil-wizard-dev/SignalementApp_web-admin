@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SignalementService } from '../../../services/signalement/signalement.service';
 import { Signalement } from '../../../models/signalement';
+import { TacheService } from '../../../services/tache/tache.service';
+import { Tache } from '../../../models/tache';
+import { log } from 'ng-zorro-antd/core/logger';
 
 
 
@@ -17,8 +20,12 @@ export class DetailleSignalementComponent {
   adresse: string = '';
   photoFichiersPaths!:string[]
   videoFichiersPaths!:string[]
+  tache?: Tache;
 
-  constructor(private route: ActivatedRoute, private signalementService: SignalementService) { }
+  constructor(private route: ActivatedRoute,
+    private signalementService: SignalementService,
+    private tacheService: TacheService,
+    private router: Router) { }
 
   ngOnInit(): void {
     //recuperation du signalement en question
@@ -32,11 +39,32 @@ export class DetailleSignalementComponent {
         .subscribe((geoData: any) => {
           this.adresse = geoData.display_name;
         });
+       // récupération de la tâche liée au signalement
+     this.getTacheBySignalement(this.signalement.trackingId);
       });
     });
 
     //methode pour le tri des chemins
     this.getAndSortFichierPaths();
+  }
+
+  getTacheBySignalement(signalementId: number): void {
+    this.tacheService.getTacheBysignalement(signalementId).subscribe({
+      next: (response:any) => {
+        this.tache = response.data;
+        console.log('Tâche récupérée :', this.tache);
+        
+      },
+      error: (err) => {
+        console.error('Erreur lors de la récupération de la tâche :', err);
+      }
+    });
+  }
+
+  redirigerVersTache(): void {
+     // récupération de la tâche liée au signalement
+     this.getTacheBySignalement(this.signalement.trackingId);
+    this.router.navigate(['/tache', this.tache?.trackingId]);
   }
 
 
@@ -64,4 +92,7 @@ export class DetailleSignalementComponent {
   getMapUrl(): string {
     return `https://maps.google.com/maps?q=${this.signalement.latitude},${this.signalement.longitude}&z=15&output=embed`;
   }
+
+
+  
 }
