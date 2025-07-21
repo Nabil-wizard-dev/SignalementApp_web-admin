@@ -7,3 +7,8 @@
 .sidebar-item.has-sub > .submenu {
   display: none;
 }
+
+.sidebar-header .logo img {
+  width: 150px; /* Vous pouvez ajuster cette valeur */
+  height: auto;
+}
