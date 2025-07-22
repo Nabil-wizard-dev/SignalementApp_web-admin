@@ -44,4 +44,16 @@ export class TacheService {
   deleteTache(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  getTachesAValider(): Observable<Tache[]> {
+    return this.http.get<Tache[]>(`${this.apiUrl}/a-valider`);
+  }
+
+  validerRapport(id: string): Observable<any> {
+    return this.http.put(`${this.apiUrl}/valider-rapport/${id}`, {});
+  }
+
+  rejeterRapport(id: string): Observable<any> {
+    return this.http.put(`${this.apiUrl}/rejeter-rapport/${id}`, {});
+  }
 }

@@ -4,6 +4,7 @@ import { EtatDeEtatDeEtatDeTacheService } from '../../../services/etatDeTache/et
 import { EtatDeTache } from '../../../models/etatDeTache';
 import { Tache } from '../../../models/tache';
 import { TacheService } from '../../../services/tache/tache.service';
+import { NzMessageService } from 'ng-zorro-antd/message';
 
 @Component({
   selector: 'app-tache',
@@ -15,12 +16,14 @@ export class TacheComponent implements OnInit {
   etatsDeTache: EtatDeTache[] = [];
   tacheId?: string;
   tache?: Tache;
+  tachesAValider: Tache[] = [];
   
 
   constructor(
     private route: ActivatedRoute,
     private etatDeTacheService: EtatDeEtatDeEtatDeTacheService,
     private tacheService: TacheService,
+    private message: NzMessageService
   ) { }
 
   ngOnInit(): void {
@@ -30,6 +33,7 @@ export class TacheComponent implements OnInit {
     
     this.getTacheById(this.tacheId)
     this.getEtatsByTache(this.tacheId);
+    this.chargerTachesAValider();
     
   }
 
@@ -81,6 +85,41 @@ export class TacheComponent implements OnInit {
       },
       error: (err) => {
         console.error('Erreur lors du passage de la tâche à résolue :', err);
+      }
+    });
+  }
+
+  chargerTachesAValider(): void {
+    this.tacheService.getTachesAValider().subscribe({
+      next: (response: any) => {
+        this.tachesAValider = response.data || response;
+      },
+      error: (err) => {
+        this.message.error('Erreur lors du chargement des rapports à valider');
+      }
+    });
+  }
+
+  validerRapport(tache: Tache): void {
+    this.tacheService.validerRapport(tache.trackingId!).subscribe({
+      next: () => {
+        this.message.success('Rapport validé');
+        this.chargerTachesAValider();
+      },
+      error: () => {
+        this.message.error('Erreur lors de la validation');
+      }
+    });
+  }
+
+  rejeterRapport(tache: Tache): void {
+    this.tacheService.rejeterRapport(tache.trackingId!).subscribe({
+      next: () => {
+        this.message.success('Rapport rejeté');
+        this.chargerTachesAValider();
+      },
+      error: () => {
+        this.message.error('Erreur lors du rejet');
       }
     });
   }

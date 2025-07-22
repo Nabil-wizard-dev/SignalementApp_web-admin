@@ -22,44 +22,31 @@
             <div class="tab-content" id="myTabContent">
                <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
 
-                  <div class="d-flex gap-3">
-                     <div class="">
-                        <h4 class="text-center">Devis Ouvrier</h4>
-                        <img src="assets/images/samples/banana.jpg" class="d-block w-full" alt="...">
+                  <div class="card mt-4">
+                     <div class="card-header bg-primary text-white">
+                        <h5>Rapports à valider</h5>
                      </div>
-
-                     <hr class="vertical-divider mt-5">
-                     
-                     <div class="w-full">
-                        <h4 class="text-center">Generalités</h4>
-                        <div class="mb-3">
-                           <label class="form-label fw-bold text-primary">Date Debut</label>
-                           <p class="form-control-static text-muted">{{tache?.dateDebut}} 20-07-2025</p>
-                        </div>
-
-                        <div class="mb-5">
-                           <label class="form-label fw-bold text-primary">Date Fin</label>
-                           <p class="form-control-static text-muted">{{tache?.dateFin}} 22-07-2025</p>
-                        </div>
-                        
-                        <hr class="mt-5">
-
-                        <div class="d-flex gap-3">
-                           <button *ngIf="!tache?.activer" class="btn btn-outline-primary d-flex align-items-center" (click)="activerTache()">
-                              <i class="fas fa-user me-2"></i>
-                              <span>activer La tache</span>
-                              <i class="fas fa-arrow-right ms-2"></i>
-                           </button>
-
-                           <button *ngIf="!tache?.resolu" class="btn btn-outline-primary d-flex align-items-center" (click)="marquerTacheResolu()">
-                              <i class="fas fa-user me-2"></i>
-                              <span>Finaliser la Tache</span>
-                              <i class="fas fa-arrow-right ms-2"></i>
-                           </button>
+                     <div class="card-body">
+                        <div *ngIf="tachesAValider.length === 0" class="text-muted">Aucun rapport en attente de
+                           validation.</div>
+                        <div *ngFor="let tache of tachesAValider" class="mb-3 border-bottom pb-3">
+                           <div class="d-flex align-items-center justify-content-between">
+                              <div>
+                                 <b>Ouvrier :</b> {{ tache.ouvrierNom || 'N/A' }}<br>
+                                 <b>Date début :</b> {{ tache.dateDebut | date:'short' }}<br>
+                                 <b>PDF :</b>
+                                 <a *ngIf="tache.fichierDevis" [href]="tache.fichierDevis" target="_blank">Ouvrir le
+                                    rapport</a>
+                                 <span *ngIf="!tache.fichierDevis" class="text-danger">Aucun PDF</span>
+                              </div>
+                              <div class="d-flex gap-2">
+                                 <button class="btn btn-success" (click)="validerRapport(tache)">Valider</button>
+                                 <button class="btn btn-danger" (click)="rejeterRapport(tache)">Rejeter</button>
+                              </div>
+                           </div>
                         </div>
                      </div>
                   </div>
-
 
 
                </div>
@@ -69,7 +56,6 @@
                         [nzHeader]="'État de tâche ' + (i+1)" [nzActive]="i === 0">
 
                         <div class="d-flex gap-3">
-                           <img src="assets/images/samples/banana.jpg" class="d-block w-50" alt="...">
                            <hr class="vertical-divider ">
                            <div>
                               <h4>État de tâche {{(i+1)}}</h4>

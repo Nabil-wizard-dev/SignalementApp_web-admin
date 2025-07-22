@@ -6,5 +6,7 @@ export interface Tache {
    activer: boolean;
    resolu: boolean ;
    signalementId: string;
-   etatDeTacheIds: string[];  
+   etatDeTacheIds: string[];
+   statutRapport?: string;
+   ouvrierNom?: string;
 }
